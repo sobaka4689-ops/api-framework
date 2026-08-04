@@ -1,18 +1,22 @@
-from api.base_api import BaseApiProducts
-class ProductsApi(BaseApiProducts):
+from api.base_api import BaseApi
+
+
+class ProductsApi(BaseApi):
+
     def get_products(self):
         return self.get("/products")
-    def get_product(self, products_id):
-        response = self.get(f"/products/{products_id}")
-        return response
-    def post_product(self, body):
-        response = self.post(f"/products", body)
-        return response
-    def put_product(self, product_id, body):
-        response = self.put(f"/products/{product_id}", body)
-        return response
+
+    def get_product(self, product_id):
+        return self.get(f"/products/{product_id}")
+
+    def create_product(self, body):
+        return self.post("/products", body)
+
+    def update_product(self, product_id, body):
+        return self.put(f"/products/{product_id}", body)
+
     def delete_product(self, product_id):
-        response = self.delete(f"/products/{product_id}")
-        return response
+        return self.delete(f"/products/{product_id}")
+    
 
     

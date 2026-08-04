@@ -1,4 +1,4 @@
-from services.products_service import ProductsServices
+from services.products_service import ProductService
 from unittest.mock import Mock
 import pytest
 def test_get_products_error(products_service):

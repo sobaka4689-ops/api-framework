@@ -1,30 +1,40 @@
 import requests
-from config.settings import BASE_URL
-from config.settings import BASE_URL_PRODUCTS
+
+
 class BaseApi:
-    def get(self, endpoint, params=None):
-        response = requests.get(f"{BASE_URL}{endpoint}")
-        return response
-    def post(self, endpoint, body, params=None):
-        response = requests.post(f"{BASE_URL}{endpoint}", json=body)
-        return response
-    def put(self, endpoint, body, params=None):
-        response = requests.put(f"{BASE_URL}{endpoint}", json=body)
-        return response
-    def delete(self, endpoint, params=None):
-        response = requests.delete(f"{BASE_URL}{endpoint}")
-        return response
-class BaseApiProducts:
-    def get(self, endpoint, params=None):
-        response = requests.get(f"{BASE_URL_PRODUCTS}{endpoint}")
-        return response
-    def post(self, endpoint, body, params=None):
-        response = requests.post(f"{BASE_URL_PRODUCTS}{endpoint}", json=body)
-        return response
-    def put(self, endpoint, body, params=None):
-        response = requests.put(f"{BASE_URL_PRODUCTS}{endpoint}", json=body)
-        return response
-    def delete(self, endpoint, params=None):
-        response = requests.delete(f"{BASE_URL_PRODUCTS}{endpoint}")
-        return response
+    def __init__(self, base_url: str):
+        self.base_url = base_url
+        self.session = requests.Session()
+        self.session.headers.update({
+            "Content-Type": "application/json"
+        })
+    def get(self, endpoint: str, params=None):
+        return self.session.get(
+            f"{self.base_url}{endpoint}",
+            params=params,
+            timeout=10
+        )
+
+    def post(self, endpoint: str, body=None, params=None):
+        return self.session.post(
+            f"{self.base_url}{endpoint}",
+            json=body,
+            params=params,
+            timeout=10
+        )
+
+    def put(self, endpoint: str, body=None, params=None):
+        return self.session.put(
+            f"{self.base_url}{endpoint}",
+            json=body,
+            params=params,
+            timeout=10
+        )
+
+    def delete(self, endpoint: str, params=None):
+        return self.session.delete(
+            f"{self.base_url}{endpoint}",
+            params=params,
+            timeout=10
+        )
 

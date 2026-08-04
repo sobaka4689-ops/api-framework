@@ -100,13 +100,12 @@ def update_product(product_id):
     return {"error": "product not found"}, 404
 
 
-@app.delete("/products/<product_id>")
+@app.delete("/products/<int:product_id>")
 def delete_product(product_id):
-
     for product in products:
-        if product["id"] == int(product_id):
+        if product["id"] == product_id:
             products.remove(product)
-            return True, 200
+            return "", 200
 
     return {"error": "product not found"}, 404
 

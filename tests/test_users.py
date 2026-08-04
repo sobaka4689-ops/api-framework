@@ -2,7 +2,7 @@ from api.users_api import UsersApi
 
 
 def test_existing_user():
-    users_api = UsersApi()
+    users_api = UsersApi()   # <-- НЕ UsersApi(BASE_URL)
 
     response = users_api.get_user(1)
 

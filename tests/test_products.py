@@ -158,5 +158,7 @@ def test_delete_product(products_api):
     response = products_api.delete_product(1)
 
     assert response.status_code == 200
-    assert products_api.get_product(1).status_code == 404
+
+    response = products_api.get_product(1)
+    assert response.status_code == 404
 

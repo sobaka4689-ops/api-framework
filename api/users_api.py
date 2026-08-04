@@ -1,10 +1,9 @@
-from config.settings import BASE_URL
 from api.base_api import BaseApi
 
 
 class UsersApi(BaseApi):
     def __init__(self):
-        super().__init__(BASE_URL)
+        super().__init__("https://jsonplaceholder.typicode.com")
 
     def get_user(self, user_id):
         return self.get(f"/users/{user_id}")

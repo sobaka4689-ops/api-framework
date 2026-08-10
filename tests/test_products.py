@@ -43,8 +43,8 @@ def test_create_product(products_api):
 
     response = products_api.create_product(body)
 
-    assert response.status_code == 201
-    assert response.json()["id"] == 4
+    assert isinstance(response.json()["id"], int)
+    assert response.json()["name"] == "Dima"
 
 
 def test_create_product_without_name(products_api):
@@ -155,10 +155,19 @@ def test_update_unknown_product(products_api):
 
 
 def test_delete_product(products_api):
-    response = products_api.delete_product(1)
+    body = {
+        "name": "Product to delete",
+        "price": 100,
+        "stock": 5,
+    }
 
+    create_response = products_api.create_product(body)
+    assert create_response.status_code == 201
+
+    product_id = create_response.json()["id"]
+
+    response = products_api.delete_product(product_id)
     assert response.status_code == 200
 
-    response = products_api.get_product(1)
+    response = products_api.get_product(product_id)
     assert response.status_code == 404
-

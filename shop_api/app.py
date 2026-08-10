@@ -1,7 +1,6 @@
 from flask import Flask, request
 
-
-products = [
+INITIAL_PRODUCTS = [
     {
         "id": 1,
         "name": "Keyboard",
@@ -22,8 +21,17 @@ products = [
     },
 ]
 
+products = [product.copy() for product in INITIAL_PRODUCTS]
 
 app = Flask(__name__)
+
+@app.post("/test/reset")
+def reset_products():
+    products.clear()
+    products.extend(
+        product.copy() for product in INITIAL_PRODUCTS
+    )
+    return {"status": "reset"}, 200
 
 
 @app.get("/products")
